@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Engineering Portfolio | Aditi Shajil</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        // Define image error handler early in <head> so inline onerror attributes never throw ReferenceError
+        window.handleImgError = function(imgEl, expectedPath, slideHint) {
+            const container = imgEl.parentElement;
+            if (!container) return;
+            imgEl.style.display = 'none';
+
+            // Avoid duplicate placeholder injection
+            if (container.querySelector('.blueprint-placeholder')) return;
+
+            const placeholder = document.createElement('div');
+            placeholder.className = 'blueprint-placeholder absolute inset-0 flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-blueprint-950 via-blueprint-900 to-blueprint-950 select-none';
+            placeholder.innerHTML = `
+                <div class="w-9 h-9 rounded-lg bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400 mb-2">
+                    <i data-lucide="image" class="w-4 h-4"></i>
+                </div>
+                <span class="font-mono text-[10px] text-slate-400 uppercase tracking-wider mb-1">${slideHint}</span>
+                <code class="font-mono text-[11px] sm:text-xs text-cyan-300 bg-slate-950/90 border border-slate-800 px-2.5 py-1 rounded-md break-all">${expectedPath}</code>
+            `;
+            container.appendChild(placeholder);
+            if (window.lucide) lucide.createIcons();
+        };
+
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        blueprint: {
+                            950: '#070D19',
+                            900: '#0B1324',
+                            800: '#13203B',
+                            700: '#1E3156',
+                            accent: '#2563EB',
+                            cyan: '#06B6D4',
+                            amber: '#F59E0B',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Precision Blueprint Grid Background */
+        .bg-blueprint-grid {
+            background-color: #070D19;
+            background-image: 
+                linear-gradient(to right, rgba(37, 99, 235, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(37, 99, 235, 0.08) 1px, transparent 1px),
+                linear-gradient(to right, rgba(37, 99, 235, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(37, 99, 235, 0.03) 1px, transparent 1px);
+            background-size: 80px 80px, 80px 80px, 20px 20px, 20px 20px;
+        }
+        
+        /* Custom subtle scrollbars */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070D19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1E3156;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2563EB;
+        }
+
+        /* Technical Corner Brackets */
+        .tech-card {
+            position: relative;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .tech-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(59, 130, 246, 0.5);
+            box-shadow: 0 10px 30px -10px rgba(37, 99, 235, 0.25);
+        }
+    </style>
+</head>
+<body class="bg-blueprint-grid text-slate-200 font-sans antialiased selection:bg-blue-600 selection:text-white overflow-x-hidden">
+
+    <!-- Toast Notification for Email Copy -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900/95 backdrop-blur-md border border-blue-500/50 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center">
+                <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+            </div>
+            <div>
+                <p class="text-xs font-mono text-blue-400 uppercase tracking-wider">Clipboard Updated</p>
+                <p class="text-sm font-medium">aditishajil@gmail.com copied!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sticky Glassmorphic Navigation -->
+    <header class="sticky top-0 z-40 bg-blueprint-950/85 backdrop-blur-lg border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo / Brand -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-9 h-9 rounded-lg bg-blue-600/20 border border-blue-500/40 flex items-center justify-center text-blue-400 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                        <i data-lucide="compass" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <span class="font-mono text-xs text-blue-400 block leading-none">PORTFOLIO // 2026</span>
+                        <span class="font-bold text-white tracking-tight text-base sm:text-lg">Aditi Shajil</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+                    <a href="#about" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 transition-colors">
+                        <span class="font-mono text-xs text-blue-400 mr-1">01</span>About Me
+                    </a>
+                    <a href="#resume" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 transition-colors">
+                        <span class="font-mono text-xs text-blue-400 mr-1">02</span>Resume
+                    </a>
+                    <a href="#featured" class="px-3 py-2 rounded-lg text-sm font-medium text-amber-300/90 hover:text-amber-300 hover:bg-amber-500/10 transition-colors flex items-center gap-1.5">
+                        <i data-lucide="star" class="w-3.5 h-3.5 text-amber-400"></i>Clorox Challenge
+                    </a>
+                    <a href="#projects" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 transition-colors">
+                        <span class="font-mono text-xs text-blue-400 mr-1">03</span>Projects
+                    </a>
+                    <a href="#goals" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 transition-colors">
+                        <span class="font-mono text-xs text-blue-400 mr-1">04</span>Goals
+                    </a>
+                </nav>
+
+                <!-- Contact CTA & Mobile Menu Toggle -->
+                <div class="flex items-center gap-2">
+                    <button onclick="copyEmail()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold shadow-lg shadow-blue-600/20 transition-all active:scale-95 cursor-pointer" title="Click to copy aditishajil@gmail.com">
+                        <i data-lucide="mail" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">aditishajil@gmail.com</span>
+                        <span class="sm:hidden">Contact</span>
+                    </button>
+                    <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-slate-300 hover:bg-slate-800 focus:outline-none" aria-label="Toggle Menu">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-blueprint-900/95 border-b border-slate-800 px-4 pt-2 pb-4 space-y-1">
+            <a href="#about" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800">
+                <span class="font-mono text-blue-400 mr-2">01</span>About Me & Skills
+            </a>
+            <a href="#resume" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800">
+                <span class="font-mono text-blue-400 mr-2">02</span>Interactive Resume
+            </a>
+            <a href="#featured" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-amber-300 hover:bg-slate-800">
+                <span class="font-mono text-amber-400 mr-2">★</span>Featured: Clorox Challenge
+            </a>
+            <a href="#projects" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800">
+                <span class="font-mono text-blue-400 mr-2">03</span>Engineering Projects (19)
+            </a>
+            <a href="#goals" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800">
+                <span class="font-mono text-blue-400 mr-2">04</span>Future Goals
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-10 sm:space-y-12">
+
+        <!-- HERO SECTION -->
+        <section class="relative">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                <!-- Left Column: Intro & Bio -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Top Status / Badges -->
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium bg-blue-500/15 text-blue-300 border border-blue-500/30">
+                            <span class="w-2 h-2 rounded-full bg-blue-400 animate-pulse"></span>
+                            Amador Valley High School • Junior
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                            <i data-lucide="award" class="w-3.5 h-3.5 text-amber-400"></i>
+                            NASA TechRise 2026 Winning Team
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+                            <i data-lucide="plane" class="w-3.5 h-3.5 text-cyan-400"></i>
+                            SUAS International Finalist (6th Nat / 18th Intl)
+                        </span>
+                    </div>
+
+                    <!-- Headline -->
+                    <div class="space-y-2">
+                        <p class="font-mono text-sm text-blue-400 tracking-widest uppercase">Engineering Portfolio</p>
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.1]">
+                            Hi! I'm <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-300 to-blue-500">Aditi Shajil</span>.
+                        </h1>
+                    </div>
+
+                    <!-- Bio Copy -->
+                    <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+                        I am Aditi Shajil, a high school student and aspiring engineer who loves turning rough sketches into working prototypes. I'm currently enrolled in <span class="text-white font-medium">Honors Principles of Engineering</span>, where I focus on the engineering design process across mechanical, electrical, and software components. Whether I'm troubleshooting a drivetrain or refining a 3D-printed part, I enjoy figuring out why something failed and engineering a cleaner fix.
+                    </p>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#featured" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-cyan-500 text-white font-semibold text-sm sm:text-base shadow-xl shadow-blue-600/25 transition-all">
+                            <span>Featured Project: Clorox Challenge</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#projects" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-slate-200 border border-slate-700 font-medium text-sm sm:text-base transition-all">
+                            <i data-lucide="layers" class="w-4 h-4 text-blue-400"></i>
+                            <span>Explore All 19 Projects</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Engineering Spec Card / Profile Blueprint -->
+                <div class="lg:col-span-5">
+                    <div class="bg-blueprint-900/90 backdrop-blur-md border border-slate-800 rounded-2xl p-6 shadow-2xl relative overflow-hidden">
+                        <!-- Blueprint Decorative Header -->
+                        <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-800">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-red-500/80"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+                                <span class="ml-2 font-mono text-xs text-slate-400">SPEC_SHEET // A_SHAJIL.CAD</span>
+                            </div>
+                            <span class="font-mono text-xs text-blue-400 bg-blue-500/10 px-2 py-0.5 rounded border border-blue-500/20">REV 2026</span>
+                        </div>
+
+                        <!-- Profile Portrait Slot (Slide 3) -->
+                        <div class="relative rounded-xl overflow-hidden border border-slate-800 bg-blueprint-950/90 mb-5 aspect-[4/3] group">
+                            <img 
+                                src="images/profile.jpg" 
+                                alt="Aditi Shajil" 
+                                class="w-full h-full object-cover object-center"
+                                onerror="handleImgError(this, 'images/profile.jpg', 'Slide 3 • Portrait Photo')"
+                            />
+                        </div>
+
+                        <!-- Key Metrics Grid -->
+                        <div class="grid grid-cols-2 gap-3 mb-5">
+                            <div class="bg-blueprint-950/80 border border-slate-800/90 rounded-xl p-3.5">
+                                <p class="font-mono text-[11px] text-slate-400 uppercase">Weighted GPA</p>
+                                <p class="text-2xl font-bold text-white font-mono mt-0.5">4.40</p>
+                                <p class="text-xs text-blue-400 mt-1">Amador Valley HS</p>
+                            </div>
+                            <div class="bg-blueprint-950/80 border border-slate-800/90 rounded-xl p-3.5">
+                                <p class="font-mono text-[11px] text-slate-400 uppercase">Builds Logged</p>
+                                <p class="text-2xl font-bold text-white font-mono mt-0.5">19+</p>
+                                <p class="text-xs text-cyan-400 mt-1">CAD, VEX, UAV, Space</p>
+                            </div>
+                            <div class="bg-blueprint-950/80 border border-slate-800/90 rounded-xl p-3.5">
+                                <p class="font-mono text-[11px] text-slate-400 uppercase">Primary Focus</p>
+                                <p class="text-sm font-bold text-white mt-1">Mechanical & Materials</p>
+                                <p class="text-xs text-slate-400 mt-0.5">Prototyping & CAD</p>
+                            </div>
+                            <div class="bg-blueprint-950/80 border border-slate-800/90 rounded-xl p-3.5">
+                                <p class="font-mono text-[11px] text-slate-400 uppercase">Active Capstone</p>
+                                <p class="text-sm font-bold text-amber-300 mt-1">Vertical Carousel</p>
+                                <p class="text-xs text-slate-400 mt-0.5">Target: May Completion</p>
+                            </div>
+                        </div>
+
+                        <!-- Quick Contents Directory (From PDF Page 2) -->
+                        <div class="bg-blueprint-950/60 border border-slate-800/80 rounded-xl p-4">
+                            <p class="font-mono text-xs text-slate-400 uppercase tracking-wider mb-3">Portfolio Directory</p>
+                            <div class="grid grid-cols-2 gap-2 text-sm">
+                                <a href="#about" class="flex items-center justify-between p-2 rounded-lg hover:bg-slate-800/70 text-slate-300 hover:text-white transition-colors">
+                                    <span><strong class="font-mono text-blue-400 mr-1.5">01</strong>About Me</span>
+                                    <i data-lucide="chevron-right" class="w-4 h-4 text-slate-500"></i>
+                                </a>
+                                <a href="#resume" class="flex items-center justify-between p-2 rounded-lg hover:bg-slate-800/70 text-slate-300 hover:text-white transition-colors">
+                                    <span><strong class="font-mono text-blue-400 mr-1.5">02</strong>Resume</span>
+                                    <i data-lucide="chevron-right" class="w-4 h-4 text-slate-500"></i>
+                                </a>
+                                <a href="#projects" class="flex items-center justify-between p-2 rounded-lg hover:bg-slate-800/70 text-slate-300 hover:text-white transition-colors">
+                                    <span><strong class="font-mono text-blue-400 mr-1.5">03</strong>Projects</span>
+                                    <i data-lucide="chevron-right" class="w-4 h-4 text-slate-500"></i>
+                                </a>
+                                <a href="#goals" class="flex items-center justify-between p-2 rounded-lg hover:bg-slate-800/70 text-slate-300 hover:text-white transition-colors">
+                                    <span><strong class="font-mono text-blue-400 mr-1.5">04</strong>Goals</span>
+                                    <i data-lucide="chevron-right" class="w-4 h-4 text-slate-500"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 01: ABOUT ME & TECHNICAL SKILLS -->
+        <section id="about" class="scroll-mt-20 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-slate-800 pb-3 gap-2">
+                <div>
+                    <span class="font-mono text-xs text-blue-400 uppercase tracking-widest">Section // 01</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white mt-0.5">About Me & Technical Capabilities</h2>
+                </div>
+                <p class="font-mono text-xs text-slate-400">DESIGN • PROTOTYPE • ITERATE</p>
+            </div>
+
+            <!-- 3 Core Engineering Discipline Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="tech-card bg-blueprint-900/80 border border-slate-800 rounded-2xl p-6 space-y-3">
+                    <div class="w-11 h-11 rounded-xl bg-blue-500/15 border border-blue-500/30 text-blue-400 flex items-center justify-center">
+                        <i data-lucide="box" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">Mechanical Design & CAD</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Advanced parametric modeling and assembly animation in <span class="text-white font-medium">Onshape</span> and <span class="text-white font-medium">Fusion</span>. Experienced in designing aircraft servo mounts, payload mechanisms, tolerances for print-in-place parts, and custom gear trains.
+                    </p>
+                </div>
+
+                <div class="tech-card bg-blueprint-900/80 border border-slate-800 rounded-2xl p-6 space-y-3">
+                    <div class="w-11 h-11 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 flex items-center justify-center">
+                        <i data-lucide="cpu" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">Electronics & Prototyping</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Hands-on circuit wiring, <span class="text-white font-medium">Arduino Uno</span> programming, servo actuation, wire crimping for suborbital flight hardware, soldering, and integrating electronics into mechanical enclosures.
+                    </p>
+                </div>
+
+                <div class="tech-card bg-blueprint-900/80 border border-slate-800 rounded-2xl p-6 space-y-3">
+                    <div class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center">
+                        <i data-lucide="wrench" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">Iterative Testing & Fabrication</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Multi-material 3D printing (<span class="text-white font-medium">Bambu P1S & AMS</span>), laser cutting, carbon fiber composite layups, woodworking, and reverse engineering physical mechanisms to diagnose failures and engineer cleaner fixes.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Technical Skills Matrix Bar -->
+            <div class="bg-blueprint-900/90 border border-slate-800 rounded-2xl p-6">
+                <h3 class="font-mono text-xs text-slate-400 uppercase tracking-wider mb-4">Technical Skills & Tooling Inventory</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="p-4 rounded-xl bg-blueprint-950/70 border border-slate-800/80">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-mono text-xs text-blue-400 font-semibold">CAD & MODELING</span>
+                            <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-blue-500/20 text-blue-300">Advanced</span>
+                        </div>
+                        <p class="text-sm font-medium text-white">Onshape, Autodesk Fusion</p>
+                        <p class="text-xs text-slate-400 mt-1">Assemblies, Splines, Motion Animation, Technical Drawings</p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-blueprint-950/70 border border-slate-800/80">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-mono text-xs text-cyan-400 font-semibold">HARDWARE & EE</span>
+                            <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300">Hands-On</span>
+                        </div>
+                        <p class="text-sm font-medium text-white">Arduino, Electronics Prototyping</p>
+                        <p class="text-xs text-slate-400 mt-1">Sensors, Servos, Wire Crimping, Soldering, VEX Robotics</p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-blueprint-950/70 border border-slate-800/80">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-mono text-xs text-amber-400 font-semibold">FABRICATION</span>
+                            <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">Lab & Shop</span>
+                        </div>
+                        <p class="text-sm font-medium text-white">3D Printing, Composites, Laser</p>
+                        <p class="text-xs text-slate-400 mt-1">Bambu P1S / AMS, Carbon Fiber Layups, Woodworking</p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-blueprint-950/70 border border-slate-800/80">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-mono text-xs text-emerald-400 font-semibold">SOFTWARE</span>
+                            <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Beginner</span>
+                        </div>
+                        <p class="text-sm font-medium text-white">Java & Embedded C++</p>
+                        <p class="text-xs text-slate-400 mt-1">AP Computer Science A, Arduino IDE Programming</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 02: EMBEDDED PDF RESUME -->
+        <section id="resume" class="scroll-mt-20 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-slate-800 pb-3 gap-3">
+                <div>
+                    <span class="font-mono text-xs text-blue-400 uppercase tracking-widest">Section // 02</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white mt-0.5">Resume</h2>
+                </div>
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 text-xs font-mono font-semibold transition-colors">
+                        <i data-lucide="external-link" class="w-3.5 h-3.5 text-blue-400"></i>
+                        <span>Open in New Tab</span>
+                    </a>
+                    <a href="resume.pdf" download="Aditi_Shajil_Resume.pdf" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-mono font-semibold shadow-lg shadow-blue-600/20 transition-colors">
+                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                        <span>Download PDF</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Embedded PDF Viewer Container -->
+            <div class="bg-blueprint-900/90 border border-slate-800 rounded-2xl overflow-hidden shadow-2xl">
+                <!-- Blueprint Window Header -->
+                <div class="flex items-center justify-between px-4 py-2.5 bg-blueprint-950/90 border-b border-slate-800">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-red-500/80"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+                        <span class="ml-2 font-mono text-xs text-slate-400">DOCUMENT // resume.pdf</span>
+                    </div>
+                    <span class="font-mono text-[11px] text-cyan-400">PDF VIEWER</span>
+                </div>
+
+                <!-- Responsive PDF Embed with Fallback -->
+                <div class="relative w-full h-[520px] sm:h-[640px] bg-blueprint-950">
+                    <object data="resume.pdf#view=FitH" type="application/pdf" class="w-full h-full">
+                        <div class="w-full h-full flex flex-col items-center justify-center p-6 text-center space-y-3">
+                            <div class="w-12 h-12 rounded-xl bg-blue-500/15 border border-blue-500/30 text-blue-400 flex items-center justify-center">
+                                <i data-lucide="file-text" class="w-6 h-6"></i>
+                            </div>
+                            <div class="space-y-1 max-w-md">
+                                <h3 class="text-base font-bold text-white">Resume PDF Ready</h3>
+                                <p class="text-xs sm:text-sm text-slate-400">
+                                    Place your resume file in the same folder as <code class="text-cyan-300 font-mono">index.html</code> named <code class="text-cyan-300 font-mono">resume.pdf</code>, or use the buttons below to view or download it directly.
+                                </p>
+                            </div>
+                            <div class="flex flex-wrap justify-center gap-3 pt-1">
+                                <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-mono font-semibold transition-colors">
+                                    <i data-lucide="external-link" class="w-3.5 h-3.5 text-blue-400"></i>
+                                    <span>Open resume.pdf</span>
+                                </a>
+                                <a href="resume.pdf" download="Aditi_Shajil_Resume.pdf" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-mono font-semibold transition-colors">
+                                    <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                                    <span>Download PDF</span>
+                                </a>
+                            </div>
+                        </div>
+                    </object>
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURED DEEP-DIVE CASE STUDY: CLOROX CHALLENGE -->
+        <section id="featured" class="scroll-mt-20">
+                                <li>Developed CAD curriculum and led a small group in drone-building for a three-day workshop aimed towards middle schoolers to teach engineering principles.</li>
+                                <li>Selected as one of 12 members (out of 40 total members) to compete at the SUAS (Student Unmanned Aerial Systems) international competition to support our team mechanically, placing <span class="text-white font-semibold">18th internationally and 6th nationally</span>.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- STEM Outreach & Leadership -->
+                    <div data-rsection="leadership" class="resume-block bg-blueprint-900/80 border border-slate-800 rounded-2xl p-6 space-y-6">
+                        <div class="flex items-center gap-2.5 border-b border-slate-800 pb-3">
+                            <i data-lucide="users" class="w-5 h-5 text-cyan-400"></i>
+                            <h3 class="text-lg font-bold text-white">STEM Outreach & Leadership</h3>
+                        </div>
+
+                        <div class="grid grid-cols-1 gap-5">
+                            <div class="p-4 rounded-xl bg-blueprint-950/70 border border-slate-800/80 space-y-1.5">
+                                <h4 class="font-bold text-white text-sm sm:text-base">Instructor — Girls Who Code</h4>
+                                <ul class="text-sm text-slate-300 space-y-1 list-disc list-inside marker:text-cyan-400">
+                                    <li>Instructed 20 elementary school students how to wire and program circuits using Arduino Unos.</li>
+                                    <li>Led hands-on activities at the annual Girls Who Code Summit.</li>
+                                </ul>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-blueprint-950/70 border border-slate-800/80 space-y-1.5">
+                                <h4 class="font-bold text-white text-sm sm:text-base">Fundraising Officer — ABC Bakery Club</h4>
+                                <ul class="text-sm text-slate-300 space-y-1 list-disc list-inside marker:text-cyan-400">
+                                    <li>Planned outreach initiatives and organized pop-up sales, school events, and educational booths.</li>
+                                    <li>Managed logistics and coordination for fundraising efforts.</li>
+                                </ul>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-blueprint-950/70 border border-slate-800/80 space-y-1.5">
+                                <h4 class="font-bold text-white text-sm sm:text-base">Clarinet Section Leader — Amador Valley Marching Band</h4>
+                                <ul class="text-sm text-slate-300 space-y-1 list-disc list-inside marker:text-cyan-400">
+                                    <li>Taught and reviewed marching basics during marching band camp with 16 new members and 13 returning members.</li>
+                                    <li>Organized section attendance, conducted uniform inspections, and monitored collective focus during practices.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column (5 cols): Education, Relevant Coursework & Awards -->
+                <div data-rsection="education" class="resume-block lg:col-span-5 space-y-6">
+                    <!-- Education & Coursework Card -->
+                    <div class="bg-blueprint-900/80 border border-slate-800 rounded-2xl p-6 space-y-5">
+                        <div class="flex items-center gap-2.5 border-b border-slate-800 pb-3">
+                            <i data-lucide="graduation-cap" class="w-5 h-5 text-blue-400"></i>
+                            <h3 class="text-lg font-bold text-white">Education & Coursework</h3>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-gradient-to-br from-blue-950/60 to-blueprint-950 border border-blue-500/30">
+        <!-- SECTION 02: EMBEDDED PDF RESUME -->
+        <section id="resume" class="scroll-mt-24 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-slate-800 pb-4 gap-4">
+                <div>
+                    <span class="font-mono text-xs text-blue-400 uppercase tracking-widest">Section // 02</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Resume</h2>
+                </div>
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 text-xs font-mono font-semibold transition-colors">
+                        <i data-lucide="external-link" class="w-3.5 h-3.5 text-blue-400"></i>
+                        <span>Open in New Tab</span>
+                    </a>
+                    <a href="resume.pdf" download="Aditi_Shajil_Resume.pdf" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-mono font-semibold shadow-lg shadow-blue-600/20 transition-colors">
+                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                        <span>Download PDF</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Embedded PDF Viewer Container -->
+            <div class="bg-blueprint-900/90 border border-slate-800 rounded-2xl overflow-hidden shadow-2xl">
+                <!-- Blueprint Window Header -->
+                <div class="flex items-center justify-between px-4 py-3 bg-blueprint-950/90 border-b border-slate-800">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-red-500/80"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+                        <span class="ml-2 font-mono text-xs text-slate-400">DOCUMENT // resume.pdf</span>
+                    </div>
+                    <span class="font-mono text-[11px] text-cyan-400">PDF VIEWER</span>
+                </div>
+
+                <!-- Responsive PDF Embed with Fallback -->
+                <div class="relative w-full h-[650px] sm:h-[820px] bg-blueprint-950">
+                    <object data="resume.pdf#view=FitH" type="application/pdf" class="w-full h-full">
+                        <div class="w-full h-full flex flex-col items-center justify-center p-6 text-center space-y-4">
+                            <div class="w-12 h-12 rounded-xl bg-blue-500/15 border border-blue-500/30 text-blue-400 flex items-center justify-center">
+                                <i data-lucide="file-text" class="w-6 h-6"></i>
+                            </div>
+                            <div class="space-y-1 max-w-md">
+                                <h3 class="text-base font-bold text-white">Resume PDF Ready</h3>
+                                <p class="text-xs sm:text-sm text-slate-400">
+                                    Place your resume file in the same folder as <code class="text-cyan-300 font-mono">index.html</code> named <code class="text-cyan-300 font-mono">resume.pdf</code>, or use the buttons below to view or download it directly.
+                                </p>
+                            </div>
+                            <div class="flex flex-wrap justify-center gap-3 pt-2">
+                                <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-mono font-semibold transition-colors">
+                                    <i data-lucide="external-link" class="w-3.5 h-3.5 text-blue-400"></i>
+                                    <span>Open resume.pdf</span>
+                                </a>
+                                <a href="resume.pdf" download="Aditi_Shajil_Resume.pdf" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-mono font-semibold transition-colors">
+                                    <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                                    <span>Download PDF</span>
+                                </a>
+                            </div>
+                        </div>
+                    </object>
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURED DEEP-DIVE CASE STUDY: CLOROX CHALLENGE -->
+        <section id="featured" class="scroll-mt-24">
+            <div class="bg-gradient-to-b from-blueprint-900 to-blueprint-950 border border-blue-500/30 rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden">
+                <!-- Subtle Accent Glow -->
+                <div class="absolute -top-24 -right-24 w-72 h-72 bg-blue-600/15 rounded-full blur-3xl pointer-events-none"></div>
+
+                <!-- Header -->
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+                    <div class="space-y-2">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 font-mono text-xs">
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                            FEATURED ENGINEERING CASE STUDY
+                        </div>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+                            Clorox Challenge: Adjustable Beaker Holder
+                        </h2>
+                        <p class="text-sm text-slate-400 font-mono">
+                            TEAM: Aditi Shajil, Mugdha Deshpande, Yvonne Liu • TOOLS: Onshape CAD, Bambu Slicer, Bambu P1S (PLA)
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 shrink-0">
+                        <div class="px-4 py-2.5 rounded-xl bg-blueprint-950 border border-slate-800 text-center">
+                            <span class="block font-mono text-[10px] text-slate-400 uppercase">Prototype Scale</span>
+                            <span class="font-mono text-sm font-bold text-cyan-400">1/5 → 1:1 Full</span>
+                        </div>
+                        <div class="px-4 py-2.5 rounded-xl bg-blueprint-950 border border-slate-800 text-center">
+                            <span class="block font-mono text-[10px] text-slate-400 uppercase">Eccentric Offset</span>
+                            <span class="font-mono text-sm font-bold text-amber-400">0.5 × Radius</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4-Photo Build & Testing Gallery (Slides 12 & 13) -->
+                <div class="mt-6 pt-6 border-t border-slate-800/80">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="font-mono text-xs text-slate-400 uppercase tracking-wider flex items-center gap-2">
+                            <i data-lucide="camera" class="w-3.5 h-3.5 text-cyan-400"></i>
+                            Build & Prototyping Gallery
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <!-- Photo 1 -->
+                        <div class="rounded-xl overflow-hidden border border-slate-800 bg-blueprint-950 flex flex-col">
+                            <div class="relative aspect-[4/3] w-full overflow-hidden">
+                                <img 
+                                    src="images/clorox-1.jpg" 
+                                    alt="Full-scale nested beaker rings clamped on base" 
+                                    class="w-full h-full object-cover"
+                                    onerror="handleImgError(this, 'images/clorox-1.jpg', 'Slide 12 • Left Photo')"
+                                />
+                            </div>
+                            <div class="px-3 py-2 bg-blueprint-950/90 border-t border-slate-800/80">
+                                <p class="font-mono text-[11px] text-slate-300">Full-Scale Nested Rings & Clamps</p>
+                            </div>
+                        </div>
+
+                        <!-- Photo 2 -->
+                        <div class="rounded-xl overflow-hidden border border-slate-800 bg-blueprint-950 flex flex-col">
+                            <div class="relative aspect-[4/3] w-full overflow-hidden">
+                                <img 
+                                    src="images/clorox-2.jpg" 
+                                    alt="Top view of concentric rings and 0.5R offset assembly" 
+                                    class="w-full h-full object-cover"
+                                    onerror="handleImgError(this, 'images/clorox-2.jpg', 'Slide 12 • Right Photo')"
+                                />
+                            </div>
+                            <div class="px-3 py-2 bg-blueprint-950/90 border-t border-slate-800/80">
+                                <p class="font-mono text-[11px] text-slate-300">Top-Down 0.5R Offset Fit Test</p>
+                            </div>
+                        </div>
+
+                        <!-- Photo 3 -->
+                        <div class="rounded-xl overflow-hidden border border-slate-800 bg-blueprint-950 flex flex-col">
+                            <div class="relative aspect-[4/3] w-full overflow-hidden">
+                                <img 
+                                    src="images/clorox-3.jpg" 
+                                    alt="1/5 scale mini prototype fit test" 
+                                    class="w-full h-full object-cover"
+                                    onerror="handleImgError(this, 'images/clorox-3.jpg', 'Slide 13 • Left Photo')"
+                                />
+                            </div>
+                            <div class="px-3 py-2 bg-blueprint-950/90 border-t border-slate-800/80">
+                                <p class="font-mono text-[11px] text-slate-300">1/5 Scale Mini Prototype Validation</p>
+                            </div>
+                        </div>
+
+                        <!-- Photo 4 -->
+                        <div class="rounded-xl overflow-hidden border border-slate-800 bg-blueprint-950 flex flex-col">
+                            <div class="relative aspect-[4/3] w-full overflow-hidden">
+                                <img 
+                                    src="images/clorox-4.jpg" 
+                                    alt="Side sliding lock adjuster and internal infill structure" 
+                                    class="w-full h-full object-cover"
+                                    onerror="handleImgError(this, 'images/clorox-4.jpg', 'Slide 13 • Right Photo')"
+                                />
+                            </div>
+                            <div class="px-3 py-2 bg-blueprint-950/90 border-t border-slate-800/80">
+                                <p class="font-mono text-[11px] text-slate-300">Side Sliding Lock & Infill Detail</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Deep-Dive Tabs -->
+                <div class="mt-6">
+                    <div class="flex flex-wrap gap-2 pb-6 border-b border-slate-800/80" id="clorox-tabs">
+                        <button onclick="switchCloroxTab('problem')" data-ctab="problem" class="ctab-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-blue-600 text-white transition-all cursor-pointer">
+                            1. Problem & Constraints
+                        </button>
+                        <button onclick="switchCloroxTab('mechanics')" data-ctab="mechanics" class="ctab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-600 transition-all cursor-pointer">
+                            2. Mechanics, Forces & Materials
+                        </button>
+                        <button onclick="switchCloroxTab('fabrication')" data-ctab="fabrication" class="ctab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-600 transition-all cursor-pointer">
+                            3. CAD, Fabrication & Measurement
+                        </button>
+                        <button onclick="switchCloroxTab('reflection')" data-ctab="reflection" class="ctab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-600 transition-all cursor-pointer">
+                            4. Next Time & Key Takeaway
+                        </button>
+                    </div>
+
+                    <!-- Tab Content Panels -->
+                    <div class="pt-6">
+                        <!-- Panel 1: Problem, Constraints & Role -->
+                        <div id="cpanel-problem" class="cpanel grid grid-cols-1 lg:grid-cols-3 gap-6">
+                            <div class="bg-blueprint-950/90 border border-slate-800 rounded-2xl p-5 space-y-2.5">
+                                <div class="flex items-center gap-2 text-blue-400 font-mono text-xs uppercase font-bold">
+                                    <i data-lucide="target" class="w-4 h-4"></i> The Problem
+                                </div>
+                                <p class="text-sm text-slate-300 leading-relaxed">
+                                    Build an adjustable beaker holder for <span class="text-white font-semibold">three beaker sizes</span> that turns easily during mixing, keeps each beaker <span class="text-white font-semibold">half a radius (0.5R) off-center</span>, and pairs seamlessly with the given base setup.
+                                </p>
+                            </div>
+
+                            <div class="bg-blueprint-950/90 border border-slate-800 rounded-2xl p-5 space-y-2.5">
+                                <div class="flex items-center gap-2 text-amber-400 font-mono text-xs uppercase font-bold">
+                                    <i data-lucide="sliders" class="w-4 h-4"></i> Design Constraints
+                                </div>
+                                <ul class="text-sm text-slate-300 space-y-1.5 list-disc list-inside marker:text-amber-400">
+                                    <li>Accommodate three distinct beaker diameters.</li>
+                                    <li>Maintain a strict 0.5-radius eccentric offset for mixing dynamics.</li>
+                                    <li>Work around existing base mounting assumptions.</li>
+                                    <li>Stay within 3D print build volume and project time limits.</li>
+                                </ul>
+                            </div>
+
+                            <div class="bg-blueprint-950/90 border border-slate-800 rounded-2xl p-5 space-y-2.5">
+                                <div class="flex items-center gap-2 text-cyan-400 font-mono text-xs uppercase font-bold">
+                                    <i data-lucide="user-check" class="w-4 h-4"></i> My Role & Contribution
+                                </div>
+                                <p class="text-sm text-slate-300 leading-relaxed">
+                                    Collaborating with <span class="text-white font-medium">Mugdha Deshpande</span> and <span class="text-white font-medium">Yvonne Liu</span>, I CADded and 3D printed the entire mechanism—progressing from the <span class="text-cyan-300 font-mono">1/5 scale</span> mini prototype to the full-scale concentric rings, base components, and side sliding adjusters.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Panel 2: Mechanics, Forces & Materials -->
+                        <div id="cpanel-mechanics" class="cpanel hidden grid grid-cols-1 lg:grid-cols-3 gap-6">
+                            <div class="bg-blueprint-950/90 border border-slate-800 rounded-2xl p-5 space-y-2.5">
+                                <div class="flex items-center gap-2 text-blue-400 font-mono text-xs uppercase font-bold">
+                                    <i data-lucide="settings" class="w-4 h-4"></i> Gear Ratios & Torque
+                                </div>
+                                <p class="text-sm text-slate-300 leading-relaxed">
+                                    Focused on smooth manual turning and low-resistance sliding rather than a traditional gear train, meaning <span class="text-white font-semibold">minimizing surface friction</span> across contact interfaces mattered most for consistent rotation.
+                                </p>
+                            </div>
+
+                            <div class="bg-blueprint-950/90 border border-slate-800 rounded-2xl p-5 space-y-2.5">
+                                <div class="flex items-center gap-2 text-cyan-400 font-mono text-xs uppercase font-bold">
+                                    <i data-lucide="shield-check" class="w-4 h-4"></i> Forces & Structures
+                                </div>
+                                <p class="text-sm text-slate-300 leading-relaxed">
+                                    Nested rings and outer retaining walls prevent beakers from tipping or shifting laterally during off-center rotation. Side adjusters mechanically lock radial position, while internal infill and square assembly clamps stabilize multi-part 3D-printed seams.
+                                </p>
+                            </div>
+
+                            <div class="bg-blueprint-950/90 border border-slate-800 rounded-2xl p-5 space-y-2.5">
+                                <div class="flex items-center gap-2 text-amber-400 font-mono text-xs uppercase font-bold">
+                                    <i data-lucide="zap" class="w-4 h-4"></i> Materials & Energy
+                                </div>
+                                <p class="text-sm text-slate-300 leading-relaxed">
+                                    A spinning base, magnetic add-on ring concept, and sliding lock translate hand input into controlled eccentric placement and rotation, with minor energy lost to PLA surface friction. The entire structure was printed in <span class="text-white font-medium">PLA</span> (magnets did not arrive in time for physical testing).
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Panel 3: CAD, Fabrication & Measurement -->
+                        <div id="cpanel-fabrication" class="cpanel hidden grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="bg-blueprint-950/90 border border-slate-800 rounded-2xl p-6 space-y-3">
+                                <div class="flex items-center gap-2 text-blue-400 font-mono text-xs uppercase font-bold">
+                                    <i data-lucide="printer" class="w-4 h-4"></i> CAD & Additive Fabrication
+                                </div>
+                                <p class="text-sm text-slate-300 leading-relaxed">
+                                    Modeled all interlocking components in <span class="text-white font-semibold">Onshape</span> and sliced using <span class="text-white font-semibold">Bambu Slicer</span> for production on a <span class="text-white font-semibold">Bambu P1S</span>. Engineered multi-part fit-up joints, external clamping flanges, and sliding adjuster tracks across both scaled and full-size builds.
+                                </p>
+                            </div>
+
+                            <div class="bg-blueprint-950/90 border border-slate-800 rounded-2xl p-6 space-y-3">
+                                <div class="flex items-center gap-2 text-cyan-400 font-mono text-xs uppercase font-bold">
+                                    <i data-lucide="ruler" class="w-4 h-4"></i> Measurement & Dimensional Analysis
+                                </div>
+                                <p class="text-sm text-slate-300 leading-relaxed">
+                                    Validated kinematics at <span class="text-cyan-300 font-mono font-semibold">1/5 scale</span> prior to committing filament to full-size parts. Precisely mapped the 0.5-radius off-center geometry into the ring layout and adjuster travel range, inspecting dimensional fit and print quality throughout assembly.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Panel 4: Next Time & Key Takeaway -->
+                        <div id="cpanel-reflection" class="cpanel hidden grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="bg-blueprint-950/90 border border-slate-800 rounded-2xl p-6 space-y-3">
+                                <div class="flex items-center gap-2 text-amber-400 font-mono text-xs uppercase font-bold">
+                                    <i data-lucide="refresh-cw" class="w-4 h-4"></i> Engineering Iterations ("Next Time")
+                                </div>
+                                <ul class="text-sm text-slate-300 space-y-2 list-disc list-inside marker:text-amber-400">
+                                    <li>Tighten part tolerances and interlocking joints so multi-part pieces align cleanly without extra external clamping.</li>
+                                    <li>Test the side adjuster and concentric ring fit at full scale earlier in the schedule.</li>
+                                    <li>Begin printing sooner to allow slower print speeds with higher infill density and optimized support structures.</li>
+                                </ul>
+                            </div>
+
+                            <div class="bg-gradient-to-br from-blue-950/80 to-blueprint-950 border border-blue-500/30 rounded-2xl p-6 space-y-3">
+                                <div class="flex items-center gap-2 text-blue-300 font-mono text-xs uppercase font-bold">
+                                    <i data-lucide="lightbulb" class="w-4 h-4"></i> Key Engineering Takeaway
+                                </div>
+                                <p class="text-sm text-slate-200 leading-relaxed">
+                                    "Going from rough ideas and CAD to a real 3D-printed build showed how constraints shape hardware and that there's never just one right design—pushing me further toward hands-on <span class="text-white font-semibold">mechanical design and materials engineering</span>."
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 03: ENGINEERING PROJECTS GALLERY -->
+        <section id="projects" class="scroll-mt-20 space-y-5">
+            <div class="flex flex-col md:flex-row md:items-end justify-between border-b border-slate-800 pb-4 gap-4">
+                <div>
+                    <span class="font-mono text-xs text-blue-400 uppercase tracking-widest">Section // 03</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Engineering Projects Archive</h2>
+                    <p class="text-sm text-slate-400 mt-1">Select any project card to inspect full technical notes, skills, and design outcomes.</p>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div class="flex flex-wrap gap-2" id="project-filters">
+                    <button onclick="filterProjects('ALL')" data-cat="ALL" class="pfilter-btn active px-3.5 py-1.5 rounded-xl text-xs font-mono font-semibold bg-blue-600 text-white transition-all cursor-pointer">
+                        All (19)
+                    </button>
+                    <button onclick="filterProjects('HPOE')" data-cat="HPOE" class="pfilter-btn px-3.5 py-1.5 rounded-xl text-xs font-mono font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-blue-500/50 transition-all cursor-pointer">
+                        HPOE (7)
+                    </button>
+                    <button onclick="filterProjects('IED')" data-cat="IED" class="pfilter-btn px-3.5 py-1.5 rounded-xl text-xs font-mono font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-blue-500/50 transition-all cursor-pointer">
+                        IED (7)
+                    </button>
+                    <button onclick="filterProjects('UAVs')" data-cat="UAVs" class="pfilter-btn px-3.5 py-1.5 rounded-xl text-xs font-mono font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-blue-500/50 transition-all cursor-pointer">
+                        UAVs (3)
+                    </button>
+                    <button onclick="filterProjects('STEP UP')" data-cat="STEP UP" class="pfilter-btn px-3.5 py-1.5 rounded-xl text-xs font-mono font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-blue-500/50 transition-all cursor-pointer">
+                        STEP UP (2)
+                    </button>
+                    <button onclick="filterProjects('Summer')" data-cat="Summer" class="pfilter-btn px-3.5 py-1.5 rounded-xl text-xs font-mono font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-blue-500/50 transition-all cursor-pointer">
+                        Summer (2)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dynamic Projects Grid -->
+            <div id="projects-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Populated dynamically via JS for clean filtering & modal binding -->
+            </div>
+        </section>
+
+        <!-- SECTION 04: FUTURE GOALS & CURRENT BUILD -->
+        <section id="goals" class="scroll-mt-20 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-slate-800 pb-4 gap-2">
+                <div>
+                    <span class="font-mono text-xs text-blue-400 uppercase tracking-widest">Section // 04</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Future Goals & Active Capstone</h2>
+                </div>
+                <span class="font-mono text-xs text-amber-400">ROADMAP // 2026 & BEYOND</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Academic & Career Path (7 cols) -->
+                <div class="lg:col-span-7 bg-blueprint-900/85 border border-slate-800 rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-blue-500/15 border border-blue-500/30 text-blue-300 font-mono text-xs">
+                            <i data-lucide="compass" class="w-3.5 h-3.5"></i> CAREER & HIGHER EDUCATION VISION
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-bold text-white">Mechanical or Materials Engineering</h3>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            I aspire to become either a <span class="text-white font-semibold">mechanical or materials engineer</span>. I plan to attend a <span class="text-white font-semibold">4-year college</span>, and I am considering pursuing a <span class="text-white font-semibold">Master's degree</span> depending on how my career and research opportunities look post-graduation.
+                        </p>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            I am currently exploring both large research universities with strong engineering programs and smaller, specialized technical schools where hands-on lab access thrives.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
+                        <div class="p-3 rounded-xl bg-blueprint-950/80 border border-slate-800">
+                            <span class="font-mono text-[10px] text-slate-400 uppercase block">Target Discipline</span>
+                            <span class="text-xs sm:text-sm font-bold text-blue-300">MechE / MatSci</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-blueprint-950/80 border border-slate-800">
+                            <span class="font-mono text-[10px] text-slate-400 uppercase block">Degree Track</span>
+                            <span class="text-xs sm:text-sm font-bold text-white">B.S. + Optional M.S.</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-blueprint-950/80 border border-slate-800 col-span-2 sm:col-span-1">
+                            <span class="font-mono text-[10px] text-slate-400 uppercase block">Campus Fit</span>
+                            <span class="text-xs sm:text-sm font-bold text-cyan-300">Large Eng / Tech Inst.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Current Build: Vertical Carousel Shelf (5 cols) -->
+                <div class="lg:col-span-5 bg-gradient-to-br from-amber-950/30 via-blueprint-900 to-blueprint-950 border border-amber-500/30 rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-amber-500/20 border border-amber-500/30 text-amber-300 font-mono text-xs">
+                                <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+                                IN PROGRESS
+                            </span>
+                            <span class="font-mono text-xs text-slate-400">TARGET: MAY</span>
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-bold text-white">Engineering Studio: Vertical Carousel Shelf</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            I plan to finish my Engineering Studio capstone project—designing and building a functional <span class="text-amber-300 font-semibold">vertical carousel shelf</span>—by May. It is a major mechanical and structural build that I look forward to adding to this portfolio upon completion.
+                        </p>
+                    </div>
+
+                    <!-- Progress Visual Bar -->
+                    <div class="space-y-2 pt-2">
+                        <div class="flex justify-between font-mono text-xs">
+                            <span class="text-slate-400">Milestone: May Studio Showcase</span>
+                            <span class="text-amber-300">Active Build</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-blueprint-950 rounded-full overflow-hidden border border-slate-800">
+                            <div class="h-full bg-gradient-to-r from-amber-500 to-blue-500 w-3/4 rounded-full"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800/80 bg-blueprint-950/90 mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-blue-400">
+                    <i data-lucide="compass" class="w-4 h-4"></i>
+                </div>
+                <div>
+                    <p class="text-sm font-bold text-white">Aditi Shajil</p>
+                    <p class="text-xs text-slate-400 font-mono">Engineering Portfolio • Amador Valley High School</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <button onclick="copyEmail()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-mono text-blue-300 transition-colors cursor-pointer">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                    <span>aditishajil@gmail.com</span>
+                </button>
+                <a href="#" class="p-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white transition-colors" title="Back to top">
+                    <i data-lucide="arrow-up" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- PROJECT DETAIL MODAL -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm" onclick="closeModalOnBackdrop(event)">
+        <div class="bg-blueprint-900 border border-slate-700 rounded-2xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative space-y-5 transform transition-all" onclick="event.stopPropagation()">
+            <!-- Top Bar -->
+            <div class="flex items-start justify-between gap-4 border-b border-slate-800 pb-4">
+                <div class="space-y-1.5">
+                    <div class="flex items-center gap-2">
+                        <span id="modal-category" class="font-mono text-xs px-2.5 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30">CATEGORY</span>
+                        <span id="modal-team" class="font-mono text-xs text-slate-400"></span>
+                    </div>
+                    <h3 id="modal-title" class="text-xl sm:text-2xl font-bold text-white">Project Title</h3>
+                </div>
+                <button onclick="closeProjectModal()" class="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors cursor-pointer" aria-label="Close Modal">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Project Photo Slot -->
+            <div id="modal-image-wrapper" class="relative rounded-xl overflow-hidden border border-slate-800 bg-blueprint-950 aspect-video w-full">
+                <!-- Populated dynamically when modal opens -->
+            </div>
+
+            <!-- Schematic Visual Banner -->
+            <div id="modal-schematic" class="rounded-xl bg-blueprint-950 border border-slate-800 p-4 flex items-center gap-4">
+                <div id="modal-icon-box" class="w-12 h-12 rounded-xl bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-blue-400 shrink-0">
+                    <i data-lucide="cpu" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <p class="font-mono text-[11px] text-slate-400 uppercase">Engineering Focus & Outcome</p>
+                    <p id="modal-highlight" class="text-sm font-medium text-cyan-300 mt-0.5"></p>
+                </div>
+            </div>
+
+            <!-- Full Description -->
+            <div class="space-y-2">
+                <h4 class="font-mono text-xs text-slate-400 uppercase tracking-wider">Project Overview</h4>
+                <p id="modal-description" class="text-sm sm:text-base text-slate-200 leading-relaxed"></p>
+            </div>
+
+            <!-- Skills Tags -->
+            <div class="space-y-2">
+                <h4 class="font-mono text-xs text-slate-400 uppercase tracking-wider">Skills & Tools Applied</h4>
+                <div id="modal-skills" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <!-- Footer Action -->
+            <div class="pt-3 border-t border-slate-800 flex justify-between items-center">
+                <a id="modal-deepdive-link" href="#featured" onclick="closeProjectModal()" class="hidden text-xs font-mono text-amber-400 hover:text-amber-300 items-center gap-1">
+                    <span>Jump to Full Case Study</span>
+                    <i data-lucide="arrow-down-right" class="w-3.5 h-3.5"></i>
+                </a>
+                <button onclick="closeProjectModal()" class="ml-auto px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold transition-colors cursor-pointer">
+                    Close Spec
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // Complete Project Dataset from Aditi Shajil's Portfolio PDF
+        const projectsData = [
+            // HPOE Projects (7)
+            {
+                id: 'hpoe-rev-eng',
+                title: 'Reverse Engineering (Drivetrain)',
+                category: 'HPOE',
+                team: 'Individual / Lab',
+                icon: 'cog',
+                image: 'images/hpoe-reverse-engineering.jpg',
+                slideRef: 'Slide 5 • Left Photo',
+                highlight: 'System Inputs/Outputs & Mechanical Disassembly',
+                description: 'Identified the inputs and outputs of the mechanical systems in a drivetrain assembly. This helped develop analytical troubleshooting skills while gaining hands-on practice disassembling and inspecting the bot.',
+                skills: ['Reverse Engineering', 'Drivetrain Analysis', 'Systems Thinking', 'Mechanical Disassembly']
+            },
+            {
+                id: 'hpoe-vex-ii',
+                title: 'Intro to VEX II',
+                category: 'HPOE',
+                team: 'Individual Build',
+                icon: 'wrench',
+                image: 'images/hpoe-intro-vex.jpg',
+                slideRef: 'Slide 5 • Center Photo',
+                highlight: 'Mechanism Selection & Structural Assembly',
+                description: 'Selected one of 4 types of mechanical linkages/mechanisms to construct out of VEX parts. Reintroduced to VEX hardware components and strengthened hands-on mechanical building skills.',
+                skills: ['VEX Robotics', 'Mechanical Linkages', 'Hardware Assembly']
+            },
+            {
+                id: 'hpoe-latch',
+                title: 'Latch Project',
+                category: 'HPOE',
+                team: 'Team of 2 (Partner)',
+                icon: 'lock',
+                image: 'images/hpoe-latch.jpg',
+                slideRef: 'Slide 5 • Right Photo',
+                highlight: 'Ideation Matrix & Mechanical Locking',
+                description: 'Partnered to design and construct a functional mechanical latch out of VEX parts. Developed structured brainstorming skills by listing and evaluating many candidate locking mechanisms before building.',
+                skills: ['Brainstorming', 'VEX Hardware', 'Mechanism Design', 'Partner Collaboration']
+            },
+            {
+                id: 'hpoe-winch',
+                title: 'Winch Project',
+                category: 'HPOE',
+                team: 'Team of 4',
+                icon: 'arrow-up-circle',
+                image: 'images/hpoe-winch.jpg',
+                slideRef: 'Slide 6 • Left Photo',
+                highlight: 'Load Testing, Mechanical Efficiency & Data Analytics',
+                description: 'With a team of 4, built a motorized winch designed to consistently lift two different weights and studied how the mechanism behaved under both loads. Practiced mechanical power/efficiency calculations and experimental data analytics.',
+                skills: ['Mechanical Calculations', 'Data Analytics', 'VEX Motors', 'Load Testing']
+            },
+            {
+                id: 'hpoe-top-gear',
+                title: 'Top Gear',
+                category: 'HPOE',
+                team: 'Team Build',
+                icon: 'gauge',
+                image: 'images/hpoe-top-gear.jpg',
+                slideRef: 'Slide 6 • Right Photo',
+                highlight: 'High-Torque Gear Ratio Optimization',
+                description: 'Created a custom VEX drivetrain with a gear ratio specifically engineered to maximize torque and traction to win a tug-of-war competition against other bots. Applied gear ratio calculations and precision shaft spacing skills.',
+                skills: ['Gear Ratios', 'Torque Optimization', 'Drivetrain Spacing', 'VEX Robotics']
+            },
+            {
+                id: 'hpoe-clorox',
+                title: 'Clorox Challenge',
+                category: 'HPOE',
+                team: 'Team of 4 (Featured)',
+                icon: 'flask-conical',
+                image: 'images/clorox-1.jpg',
+                slideRef: 'Slide 6 Center / Slides 12–13',
+                highlight: '0.5-Radius Eccentric Adjustable Beaker Holder',
+                description: 'In a team of 4 (with Mugdha Deshpande and Yvonne Liu), designed and fully CADded an adjustable beaker holder for three beaker sizes that turns smoothly during mixing while maintaining a 0.5-radius off-center offset. Prototyped at 1/5 scale before full-scale 3D printing on a Bambu P1S.',
+                skills: ['Onshape CAD', 'Bambu P1S 3D Printing', 'Tolerance Mapping', 'Rapid Prototyping'],
+                isFeatured: true
+            },
+            {
+                id: 'hpoe-silly-walks',
+                title: 'Silly Walks Project',
+                category: 'HPOE',
+                team: 'Team of 4',
+                icon: 'footprints',
+                image: 'images/hpoe-silly-walks.jpg',
+                slideRef: 'Slide 6 • Bottom Photo',
+                highlight: 'Biomimetic Locomotion & Engineering Pivot',
+                description: 'In a team of 4, developed a robot engineered to move like an animal. Iteratively pivoted from an initial worm concept to a frog design with actuated back legs—practicing rapid iteration and learning when to let non-viable ideas go.',
+                skills: ['Biomimetic Robotics', 'Design Iteration', 'VEX Actuation', 'Engineering Pivoting']
+            },
+
+            // IED Projects (7)
+            {
+                id: 'ied-keychain',
+                title: 'Keychain Project',
+                category: 'IED',
+                team: 'Peer Commission',
+                icon: 'key',
+                image: 'images/ied-keychain.jpg',
+                slideRef: 'Slide 7 • Left Photo',
+                highlight: 'Multi-Material 3D Printing (AMS)',
+                description: 'CADded and 3D printed a custom theater-mask keychain design requested by a peer. Developed parametric CAD modeling skills and learned how to configure and run an Automatic Material System (AMS) on a multi-color 3D printer.',
+                skills: ['CAD Modeling', 'Multi-Material 3D Printing', 'Bambu AMS', 'Client Design']
+            },
+            {
+                id: 'ied-lamp',
+                title: 'LED Illusion Lamp',
+                category: 'IED',
+                team: 'Individual',
+                icon: 'lightbulb',
+                image: 'images/ied-led-lamp.jpg',
+                slideRef: 'Slide 7 • Center Photo',
+                highlight: 'Fusion Spline Modeling & Laser Engraving',
+                description: 'CADded and laser-cut an acrylic 3D edge-lit LED illusion lamp. Learned how to operate a laser cutter safely and mastered complex organic curves using the spline tool in Autodesk Fusion.',
+                skills: ['Autodesk Fusion', 'Spline Tool', 'Laser Cutting', 'Acrylic Fabrication']
+            },
+            {
+                id: 'ied-cookie',
+                title: 'Cookie Cutter',
+                category: 'IED',
+                team: 'Team of 4',
+                icon: 'shapes',
+                image: 'images/ied-cookie-cutter.jpg',
+                slideRef: 'Slide 7 • Right Photo',
+                highlight: 'Human-Centered Design for Culinary Clients',
+                description: 'In a team of 4, CADded and 3D printed a custom cookie cutter for culinary students. Learned how to communicate with non-engineering clients and translate their aesthetic requests into manufacturable geometries within 3D printing constraints.',
+                skills: ['Client Communication', 'CAD Design', '3D Printing', 'Design for Manufacturability']
+            },
+            {
+                id: 'ied-train',
+                title: 'Train Project',
+                category: 'IED',
+                team: 'Individual',
+                icon: 'train-front',
+                image: 'images/ied-train.jpg',
+                slideRef: 'Slide 8 • Top-Left CAD',
+                highlight: 'Multi-Part Assembly & Motion Animation',
+                description: '3D-modeled a detailed miniature locomotive train using technical reference images and dimensioned drawings. Learned how to constrain and animate a multi-part mechanical linkage assembly in Autodesk Fusion.',
+                skills: ['Autodesk Fusion', 'Assembly Constraints', 'Kinematics Animation', 'Dimensioned Modeling']
+            },
+            {
+                id: 'ied-pencil',
+                title: 'Reverse Engineering (Mechanical Pencil)',
+                category: 'IED',
+                team: 'Individual',
+                icon: 'pencil',
+                image: 'images/ied-pencil.jpg',
+                slideRef: 'Slide 8 • Top-Right Drawing',
+                highlight: 'Sub-Millimeter Caliper Measurement & Technical Drafting',
+                description: 'Reverse-engineered a mechanical pencil by disassembling every internal component, measuring all parts with precision calipers, and reconstructing the full assembly in CAD with dimensioned engineering drawings. Reinforced the critical role of precision in engineering.',
+                skills: ['Precision Measurement', 'Calipers', 'CAD Assembly', 'Technical Drawings']
+            },
+            {
+                id: 'ied-automata',
+                title: 'Automata Project',
+                category: 'IED',
+                team: 'Individual',
+                icon: 'ship',
+                image: 'images/ied-automata.jpg',
+                slideRef: 'Slide 8 • Bottom-Left Photo',
+                highlight: 'Off-Center Cam Kinematics & Print-in-Place',
+                description: 'Created a kinetic automata box featuring a rocking ship driven by simple off-center circular cams on a hand-cranked axle. Combined laser-cut wooden box joinery with CADded print-in-place 3D printed mechanical components.',
+                skills: ['Cam Mechanisms', 'Laser Cutting', 'Print-in-Place 3D Printing', 'Kinematics']
+            },
+            {
+                id: 'ied-genius',
+                title: 'Genius Hour (Custom Guess Who)',
+                category: 'IED',
+                team: 'Team of 4',
+                icon: 'grid',
+                image: 'images/ied-genius-hour.jpg',
+                slideRef: 'Slide 8 • Bottom-Right Photo',
+                highlight: 'Print-in-Place Hinges & Tolerance Engineering',
+                description: 'With a team of 4, CADded and 3D printed a custom "Guess Who?" board game featuring the teachers from Amador Valley High School. Mastered print-in-place hinge design and calculated tight mechanical clearances and tolerances.',
+                skills: ['Tolerance Calculation', 'Print-in-Place Hinges', 'Batch 3D Printing', 'Team CAD']
+            },
+
+            // UAVs Projects (3)
+            {
+                id: 'uav-wing',
+                title: 'Wing Design',
+                category: 'UAVs',
+                team: 'Amador UAV Mechanical',
+                icon: 'plane',
+                image: 'images/uav-wing-design.jpg',
+                slideRef: 'Slide 9 • Left Sketch',
+                highlight: 'Fixed-Wing Motor Mounts & Modular Access Panels',
+                description: 'Created CAD structural components for a fixed-wing competition aircraft. Engineered secure motor mounts and internal wiring channels with removable access panels to make field maintenance and electronics changes fast and reliable.',
+                skills: ['Aerospace CAD', 'Motor Mounts', 'Internal Wiring Routing', 'Modular Design']
+            },
+            {
+                id: 'uav-carbon',
+                title: 'Carbon Fiber Layups',
+                category: 'UAVs',
+                team: 'Amador UAV Composite Lab',
+                icon: 'layers',
+                image: 'images/uav-carbon-fiber.jpg',
+                slideRef: 'Slide 9 • Center Photo',
+                highlight: 'Composite Airfoil Fabrication & Lab Safety',
+                description: 'Practiced wet carbon fiber composite layups across airfoil molds and learned multiple layup and vacuum/consolidation techniques. Trained in proper PPE and chemical safety protocols when working with resins and hazardous composite materials.',
+                skills: ['Carbon Fiber Composites', 'Composite Layups', 'Chemical & PPE Safety', 'Airfoil Structures']
+            },
+            {
+                id: 'uav-payload',
+                title: 'Payload Design',
+                category: 'UAVs',
+                team: 'Amador UAV Lead (SUAS)',
+                icon: 'package',
+                image: 'images/uav-payload-design.jpg',
+                slideRef: 'Slide 9 • Right Sketch',
+                highlight: 'Competition Parachute Deployment Mechanism',
+                description: 'Leading mechanical development on the payload delivery mechanism for SUAS competition aircraft—perfecting a reliable parachute deployment system while testing and benchmarking against the legacy spool mechanism.',
+                skills: ['Payload Deployment', 'Mechanism Leadership', 'Aerospace Testing', 'SUAS Competition']
+            },
+
+            // STEP UP Projects (2)
+            {
+                id: 'stepup-shake',
+                title: 'Shake Table',
+                category: 'STEP UP',
+                team: 'STEP Up Mechanical Lead',
+                icon: 'activity',
+                image: 'images/stepup-shake-table.jpg',
+                slideRef: 'Slide 10 • Left Photo',
+                highlight: 'Suborbital Flight Vibration Simulator',
+                description: 'Constructing a multi-actuator shake table with a medium-sized engineering team to simulate the dynamic vibration and motion profile experienced by our 2024 NASA TechRise payload during suborbital flight. Developed CAD and structural woodworking skills.',
+                skills: ['Structural Woodworking', 'CAD Modeling', 'Vibration Simulation', 'Mechanical Leadership']
+            },
+            {
+                id: 'stepup-techrise',
+                title: 'NASA TechRise Payload',
+                category: 'STEP UP',
+                team: '11-Person Winning Team',
+                icon: 'rocket',
+                image: 'images/stepup-techrise.jpg',
+                slideRef: 'Slide 10 • Right CNC Photo',
+                highlight: 'Suborbital Medical Sensor Payload Integration',
+                description: 'Developed a flight payload with an 11-person team to test the performance of medical sensors in suborbital space. Developed hands-on electrical integration skills including precision wire crimping and harness routing.',
+                skills: ['Suborbital Hardware', 'Wire Crimping', 'Medical Sensors', 'Systems Integration']
+            },
+
+            // Summer Projects (2)
+            {
+                id: 'summer-home',
+                title: 'Model Home',
+                category: 'Summer',
+                team: 'Team of 2 (Partner)',
+                icon: 'home',
+                image: 'images/summer-model-home.jpg',
+                slideRef: 'Slide 11 • Left Photo',
+                highlight: 'Architectural Framing & Low-Voltage Soldering',
+                description: 'Learned the structural framing requirements of a residential home through the precision construction of a scaled wooden model home with a partner. Practiced fine measurement precision and electrical soldering skills for integrated lighting.',
+                skills: ['Structural Framing', 'Soldering', 'Architectural Scale Modeling', 'Precision Craft']
+            },
+            {
+                id: 'summer-solar',
+                title: 'Dye-Sensitized Solar Cell',
+                category: 'Summer',
+                team: 'Team of 4',
+                icon: 'sun',
+                image: 'images/summer-solar-cell.jpg',
+                slideRef: 'Slide 11 • Right Photo',
+                highlight: 'Materials Chemistry & Photovoltaic Testing',
+                description: 'With a team of 4, fabricated and tested a functional dye-sensitized solar cell. Learned the underlying materials science and electrochemistry behind synthesizing the semiconductor/dye paste and conducted systematic multimeter experimentation.',
+                skills: ['Materials Science', 'Electrochemistry', 'Systematic Experimentation', 'Multimeter Testing']
+            }
+        ];
+
+        // Render Projects Grid
+        function renderProjects(filterCategory = 'ALL') {
+            const grid = document.getElementById('projects-grid');
+            grid.innerHTML = '';
+
+            const filtered = filterCategory === 'ALL' 
+                ? projectsData 
+                : projectsData.filter(p => p.category === filterCategory);
+
+            filtered.forEach(project => {
+                const badgeColors = {
+                    'HPOE': 'bg-blue-500/15 text-blue-300 border-blue-500/30',
+                    'IED': 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30',
+                    'UAVs': 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30',
+                    'STEP UP': 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+                    'Summer': 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+                };
+                const badgeStyle = badgeColors[project.category] || 'bg-slate-800 text-slate-300 border-slate-700';
+
+                const card = document.createElement('div');
+                card.className = 'tech-card bg-blueprint-900/85 border border-slate-800 rounded-2xl overflow-hidden flex flex-col justify-between cursor-pointer group';
+                card.onclick = () => openProjectModal(project);
+
+                card.innerHTML = `
+                    <div>
+                        <!-- Project Photo Thumbnail Slot -->
+                        <div class="relative aspect-[16/10] w-full bg-blueprint-950 border-b border-slate-800 overflow-hidden">
+                            <img 
+                                src="${project.image}" 
+                                alt="${project.title}" 
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                onerror="handleImgError(this, '${project.image}', '${project.slideRef}')"
+                            />
+                            <span class="absolute top-3 left-3 z-10 font-mono text-xs px-2.5 py-1 rounded-lg border backdrop-blur-md bg-blueprint-950/80 ${badgeStyle} font-semibold">
+                                ${project.category}
+                            </span>
+                        </div>
+
+                        <div class="p-6 space-y-3">
+                            <div>
+                                <h3 class="text-lg font-bold text-white group-hover:text-blue-300 transition-colors">
+                                    ${project.title}
+                                </h3>
+                                <p class="font-mono text-xs text-cyan-400/90 mt-1">${project.highlight}</p>
+                            </div>
+
+                            <p class="text-sm text-slate-300 line-clamp-3 leading-relaxed">
+                                ${project.description}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-5 pt-4 border-t border-slate-800/80 flex items-center justify-between">
+                        <span class="font-mono text-[11px] text-slate-400">${project.team}</span>
+                        <span class="inline-flex items-center gap-1 text-xs font-mono font-semibold text-blue-400 group-hover:translate-x-1 transition-transform">
+                            Inspect <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                        </span>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            // Re-initialize Lucide icons for newly rendered cards
+            lucide.createIcons();
+        }
+
+        // Category Filter Handler
+        function filterProjects(category) {
+            document.querySelectorAll('.pfilter-btn').forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.classList.add('bg-blue-600', 'text-white');
+                    btn.classList.remove('bg-slate-900', 'text-slate-300', 'border', 'border-slate-800');
+                } else {
+                    btn.classList.remove('bg-blue-600', 'text-white');
+                    btn.classList.add('bg-slate-900', 'text-slate-300', 'border', 'border-slate-800');
+                }
+            });
+            renderProjects(category);
+        }
+
+        // Resume Section Filter Handler
+        function filterResume(section) {
+            document.querySelectorAll('.rtab-btn').forEach(btn => {
+                if (btn.dataset.rtab === section) {
+                    btn.classList.add('bg-blue-600', 'text-white');
+                    btn.classList.remove('bg-slate-900', 'text-slate-300', 'border', 'border-slate-800');
+                } else {
+                    btn.classList.remove('bg-blue-600', 'text-white');
+                    btn.classList.add('bg-slate-900', 'text-slate-300', 'border', 'border-slate-800');
+                }
+            });
+
+            document.querySelectorAll('.resume-block').forEach(block => {
+                if (section === 'all' || block.dataset.rsection === section) {
+                    block.classList.remove('hidden');
+                } else {
+                    block.classList.add('hidden');
+                }
+            });
+        }
+
+        // Clorox Case Study Tab Switcher
+        function switchCloroxTab(tabName) {
+            document.querySelectorAll('.ctab-btn').forEach(btn => {
+                if (btn.dataset.ctab === tabName) {
+                    btn.classList.add('bg-blue-600', 'text-white');
+                    btn.classList.remove('bg-slate-900', 'text-slate-300', 'border', 'border-slate-800');
+                } else {
+                    btn.classList.remove('bg-blue-600', 'text-white');
+                    btn.classList.add('bg-slate-900', 'text-slate-300', 'border', 'border-slate-800');
+                }
+            });
+
+            document.querySelectorAll('.cpanel').forEach(panel => {
+                if (panel.id === `cpanel-${tabName}`) {
+                    panel.classList.remove('hidden');
+                } else {
+                    panel.classList.add('hidden');
+                }
+            });
+        }
+
+        // Open Project Detail Modal
+        function openProjectModal(project) {
+            document.getElementById('modal-category').textContent = project.category;
+            document.getElementById('modal-team').textContent = `• ${project.team}`;
+            document.getElementById('modal-title').textContent = project.title;
+            document.getElementById('modal-highlight').textContent = project.highlight;
+            document.getElementById('modal-description').textContent = project.description;
+
+            // Populate Project Photo
+            const imgWrapper = document.getElementById('modal-image-wrapper');
+            imgWrapper.innerHTML = `
+                <img 
+                    src="${project.image}" 
+                    alt="${project.title}" 
+                    class="w-full h-full object-cover"
+                    onerror="handleImgError(this, '${project.image}', '${project.slideRef}')"
+                />
+            `;
+
+            // Update Schematic Icon
+            const iconBox = document.getElementById('modal-icon-box');
+            iconBox.innerHTML = `<i data-lucide="${project.icon}" class="w-6 h-6"></i>`;
+
+            // Populate Skills Tags
+            const skillsContainer = document.getElementById('modal-skills');
+            skillsContainer.innerHTML = project.skills.map(skill => 
+                `<span class="font-mono text-xs px-3 py-1 rounded-lg bg-slate-800/90 text-slate-200 border border-slate-700">${skill}</span>`
+            ).join('');
+
+            // Show Deep-Dive link if Clorox Challenge
+            const deepDiveLink = document.getElementById('modal-deepdive-link');
+            if (project.isFeatured) {
+                deepDiveLink.classList.remove('hidden');
+                deepDiveLink.classList.add('inline-flex');
+            } else {
+                deepDiveLink.classList.add('hidden');
+                deepDiveLink.classList.remove('inline-flex');
+            }
+
+            const modal = document.getElementById('project-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        }
+
+        // Close Project Detail Modal
+        function closeProjectModal() {
+            const modal = document.getElementById('project-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function closeModalOnBackdrop(event) {
+            if (event.target.id === 'project-modal') {
+                closeProjectModal();
+            }
+        }
+
+        // Copy Email to Clipboard with Toast Feedback
+        function copyEmail() {
+            const email = 'aditishajil@gmail.com';
+            const tempInput = document.createElement('input');
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            const toast = document.getElementById('toast');
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+
+        // Mobile Navigation Toggle & Keyboard Listeners
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProjects('ALL');
+            lucide.createIcons();
+
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeProjectModal();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
